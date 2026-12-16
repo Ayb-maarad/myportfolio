@@ -263,11 +263,12 @@ try {
   await page.locator(".contact").click();
   assert(page.url().endsWith("#contact"));
   await page.waitForSelector('#contact canvas[style*="opacity: 1"]');
-  assert.equal(
-    await page.locator("#contact h2").innerText(),
-    "Échangeons autour d’un projet, d’un stage ou d’une alternance.",
-  );
+  assert.equal(await page.locator("#contact h2").count(), 0);
   const details = page.locator("#contact .contact-details");
+  assert.equal(
+    await details.locator('a[href="https://github.com/Ayb-maarad"]').innerText(),
+    "GitHub",
+  );
   assert.equal(await page.locator('a[href^="mailto:"]').count(), 1);
   assert.equal(await page.locator("#contact button").count(), 0);
   assert.deepEqual(

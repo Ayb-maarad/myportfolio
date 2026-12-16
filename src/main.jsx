@@ -440,10 +440,6 @@ function Contact() {
           $ ./contact
           <span />
         </div>
-        <h2 ref={reveal}>
-          Échangeons autour d’un <em>projet</em>, d’un <em>stage</em> ou d’une{" "}
-          <em>alternance</em>.
-        </h2>
         <div className="contact-details">
           <div className="contact-links" ref={reveal}>
             <a href={"mailto:" + email}>
@@ -453,7 +449,7 @@ function Contact() {
             </a>
             <a href={github} target="_blank" rel="noreferrer">
               <GithubIcon />
-              GitHub · @Ayb-maarad
+              GitHub
               <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
