@@ -33,11 +33,12 @@
     transform-origin: left center;
   }
   h1[data-entry],
-  .mail[data-entry],
+  footer p[data-entry],
   .tabs[data-entry],
   .project h3[data-entry] {
     --delay: 85ms;
   }
+  .contact-details[data-entry],
   .social[data-entry],
   .controls[data-entry] {
     --delay: 160ms;

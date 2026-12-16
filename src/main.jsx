@@ -14,8 +14,8 @@ import {
   Mail,
   Menu,
   X,
-  Copy,
-  Check,
+  ArrowUpRight,
+  CreditCard,
 } from "lucide-react";
 import "@fontsource-variable/space-grotesk/index.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
@@ -110,22 +110,16 @@ function Waves() {
     </div>
   );
 }
-function Social() {
+function GithubIcon() {
   return (
-    <div ref={reveal} className="social">
-      <a href={github} target="_blank" rel="noreferrer" aria-label="GitHub">
-        <i
-          className="logo"
-          style={{
-            maskImage: 'url("' + githubLogo + '")',
-            background: "currentColor",
-          }}
-        />
-      </a>
-      <a href={"mailto:" + email} aria-label="E-mail">
-        <Mail />
-      </a>
-    </div>
+    <i
+      className="logo"
+      aria-hidden="true"
+      style={{
+        maskImage: 'url("' + githubLogo + '")',
+        background: "currentColor",
+      }}
+    />
   );
 }
 function Welcome() {
@@ -144,7 +138,16 @@ function Welcome() {
               Ingénieur <span aria-hidden="true">|</span> Développeur Full Stack
             </span>
           </h1>
-          <Social />
+          <div className="social" ref={reveal}>
+            <a
+              href={github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
+              <GithubIcon />
+            </a>
+          </div>
         </div>
       </div>
       <a className="scroll" href="#profil" aria-label="Découvrir mon profil">
@@ -420,33 +423,37 @@ function Path() {
   );
 }
 function Contact() {
-  const [copied, set] = useState(false);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(email);
-      set(true);
-      setTimeout(() => set(false), 2000);
-    } catch {
-      location.href = "mailto:" + email;
-    }
-  }
   return (
     <footer id="contact">
       <div className="wrap">
-        <div ref={reveal} className="prompt">
-          $ ./contact
+        <h2 ref={reveal}>Contact</h2>
+        <p ref={reveal}>
+          Échangeons autour d’un projet, d’un stage ou d’une alternance.
+        </p>
+        <div className="contact-details" ref={reveal}>
+          <h3>
+            <Mail aria-hidden="true" />
+            Coordonnées
+          </h3>
+          <a href={"mailto:" + email}>
+            <Mail aria-hidden="true" />
+            {email}
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a href={github} target="_blank" rel="noreferrer">
+            <GithubIcon />
+            GitHub · @Ayb-maarad
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+          <div>
+            <MapPin aria-hidden="true" />
+            Roubaix, France
+          </div>
+          <div>
+            <CreditCard aria-hidden="true" />
+            Permis B
+          </div>
         </div>
-        <h2 ref={reveal}>Échangeons !</h2>
-        <div ref={reveal} className="mail">
-          <a href={"mailto:" + email}>{email}</a>
-          <button
-            onClick={copy}
-            aria-label={copied ? "Copié" : "Copier l’adresse e-mail"}
-          >
-            {copied ? <Check /> : <Copy />}
-          </button>
-        </div>
-        <Social />
         <a href="#accueil" className="top">
           Retour en haut <ArrowUp />
         </a>

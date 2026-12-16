@@ -262,6 +262,15 @@ try {
   await page.locator(".menu").click();
   await page.locator(".contact").click();
   assert(page.url().endsWith("#contact"));
+  const details = page.locator("#contact .contact-details");
+  assert.equal(await page.locator('a[href^="mailto:"]').count(), 1);
+  assert.equal(await page.locator("#contact button").count(), 0);
+  assert.deepEqual(
+    await details.locator("a").evaluateAll((links) => links.map((a) => a.href)),
+    ["mailto:ayoub.maarad@epitech.eu", "https://github.com/Ayb-maarad"],
+  );
+  assert.match(await details.innerText(), /Roubaix, France/);
+  assert.match(await details.innerText(), /Permis B/);
   await page.addInitScript(
     () => (HTMLCanvasElement.prototype.getContext = () => null),
   );

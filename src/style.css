@@ -284,7 +284,6 @@ em {
   font-style: normal;
 }
 .social,
-.mail,
 .controls,
 .tabs,
 .tags {
@@ -297,8 +296,7 @@ em {
 }
 .social a,
 .controls button,
-.scroll,
-.mail button {
+.scroll {
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -307,8 +305,7 @@ em {
 }
 .social a:hover,
 .controls button:hover,
-.scroll:hover,
-.mail button:hover {
+.scroll:hover {
   background: #ffffff1a;
   transform: translateY(-3px);
   color: white;
@@ -578,20 +575,66 @@ article p {
     monospace;
 }
 footer::before {
-  background:
-    radial-gradient(ellipse at 85% 130%, #2a5587, transparent 68%), #111834;
+  background: #0e1321;
 }
-footer {
-  min-height: 84svh;
+footer h2,
+.contact-details h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  font-weight: 700;
 }
 footer h2 {
-  margin-bottom: 24px;
+  font-size: clamp(38px, 4vw, 58px);
+  margin-bottom: 10px;
 }
-.mail {
-  font-size: clamp(18px, 2.7vw, 46px);
+footer p {
+  margin-bottom: 28px;
+  color: #aec0da;
+}
+.contact-details {
+  border: 1px solid #2a405d;
+  background: #101827;
+  color: #c2d2ec;
+  font-size: clamp(14px, 1.2vw, 17px);
+}
+.contact-details > * {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(8px, 1vw, 14px);
+  padding: 15px clamp(10px, 1.6vw, 22px);
+  overflow-wrap: anywhere;
+}
+.contact-details > * + * {
+  border-top: 1px solid #23354e;
+}
+.contact-details h3 {
+  margin: 0;
+  background: #141f30;
+  font-size: 18px;
+  color: #dde8ff;
+}
+.contact-details :is(svg, .logo) {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  color: #91a9ce;
+}
+.contact-details h3 svg {
+  color: #81afff;
+}
+.contact-details a svg:last-child {
+  margin-left: auto;
+  width: 1em;
+}
+.contact-details a:is(:hover, :focus-visible) {
+  color: white;
+  background: #1b2b45;
 }
 .top {
-  margin-top: 74px;
+  margin-top: 32px;
+  color: #b9c9e6;
+  font-size: 14px;
 }
 @media (max-width: 950px) {
   header {
@@ -662,8 +705,7 @@ footer h2 {
     margin-top: 30px;
     gap: 12px;
   }
-  .social a,
-  .mail button {
+  .social a {
     height: 43px;
     width: 43px;
   }
@@ -673,6 +715,8 @@ footer h2 {
   section,
   footer {
     padding: 100px 0 74px;
+  }
+  section {
     min-height: auto;
   }
   #accueil {
