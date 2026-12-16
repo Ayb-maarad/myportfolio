@@ -266,7 +266,9 @@ try {
   assert.equal(await page.locator("#contact h2").count(), 0);
   const details = page.locator("#contact .contact-details");
   assert.equal(
-    await details.locator('a[href="https://github.com/Ayb-maarad"]').innerText(),
+    await details
+      .locator('a[href="https://github.com/Ayb-maarad"]')
+      .innerText(),
     "GitHub",
   );
   assert.equal(await page.locator('a[href^="mailto:"]').count(), 1);
@@ -275,8 +277,10 @@ try {
     await details.locator("a").evaluateAll((links) => links.map((a) => a.href)),
     ["mailto:ayoub.maarad@epitech.eu", "https://github.com/Ayb-maarad"],
   );
-  assert.match(await details.innerText(), /Roubaix, France/);
-  assert.match(await details.innerText(), /Permis B/);
+  assert.doesNotMatch(
+    await page.locator("#contact").innerText(),
+    /Roubaix|Permis B/,
+  );
   await page.getByRole("link", { name: "Retour en haut" }).click();
   assert(page.url().endsWith("#accueil"));
   await page.addInitScript(

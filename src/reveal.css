@@ -50,10 +50,6 @@
     --delay: 170ms;
   }
 
-  .contact-meta[data-entry] {
-    --delay: 230ms;
-  }
-
   .filters button[data-entry],
   .tags span[data-entry],
   .logos li[data-entry] {

@@ -15,7 +15,6 @@ import {
   Menu,
   X,
   ArrowUpRight,
-  CreditCard,
 } from "lucide-react";
 import "@fontsource-variable/space-grotesk/index.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
@@ -440,27 +439,17 @@ function Contact() {
           $ ./contact
           <span />
         </div>
-        <div className="contact-details">
-          <div className="contact-links" ref={reveal}>
-            <a href={"mailto:" + email}>
-              <Mail aria-hidden="true" />
-              {email}
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-            <a href={github} target="_blank" rel="noreferrer">
-              <GithubIcon />
-              GitHub
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-          </div>
-          <div className="contact-meta" ref={reveal}>
-            <span className="location">
-              <MapPin aria-hidden="true" /> Roubaix, France
-            </span>
-            <span className="location">
-              <CreditCard aria-hidden="true" /> Permis B
-            </span>
-          </div>
+        <div className="contact-details contact-links" ref={reveal}>
+          <a href={"mailto:" + email}>
+            <Mail aria-hidden="true" />
+            {email}
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a href={github} target="_blank" rel="noreferrer">
+            <GithubIcon />
+            GitHub
+            <ArrowUpRight aria-hidden="true" />
+          </a>
         </div>
       </div>
       <a href="#accueil" className="scroll" aria-label="Retour en haut">

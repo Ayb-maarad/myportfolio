@@ -588,8 +588,7 @@ footer .art {
   height: 78%;
   mask-image: linear-gradient(90deg, transparent 42%, black 85%);
 }
-.contact-links,
-.contact-meta {
+.contact-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -613,13 +612,6 @@ footer .art {
 }
 .contact-links a:is(:hover, :focus-visible) svg:last-child {
   transform: translate(3px, -3px);
-}
-.contact-meta {
-  margin-top: 20px;
-  column-gap: 26px;
-}
-.contact-meta .location {
-  margin: 0;
 }
 @media (max-width: 950px) {
   header {
@@ -731,10 +723,6 @@ footer .art {
   }
   .contact-links a {
     font-size: clamp(16px, 4.7vw, 20px);
-  }
-  .contact-meta {
-    font-size: 14px;
-    column-gap: 18px;
   }
   .mock {
     width: 90%;
