@@ -1,0 +1,54 @@
+.cursor-halo {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  #root {
+    cursor:
+      url("./pointer.svg") 3 3,
+      auto;
+  }
+  #root :is(a, button) {
+    cursor:
+      url("./pointer.svg") 3 3,
+      pointer;
+  }
+
+  .cursor-halo:not([hidden]) {
+    display: block;
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    color: #b898ff;
+  }
+
+  .cursor-halo::before {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow:
+      0 0 0 1px #20104a30,
+      0 0 18px 5px color-mix(in srgb, currentColor 42%, transparent),
+      inset 0 0 10px color-mix(in srgb, currentColor 28%, transparent);
+  }
+  #root:has(:is(a, button):hover) .cursor-halo::before {
+    color: #54dbff;
+    scale: 1.35;
+  }
+  #root:has(:is(a, button):active) .cursor-halo::before {
+    scale: 0.85;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor-halo::before {
+      transition:
+        scale 160ms ease-out,
+        color 160ms ease-out;
+    }
+  }
+}

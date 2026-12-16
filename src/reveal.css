@@ -1,0 +1,110 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-entry] {
+    --distance: 28px;
+    --rise: var(--distance);
+    --delay: 0ms;
+  }
+  [data-entry="top"] {
+    --rise: calc(-1 * var(--distance));
+  }
+
+  /* Keep the same starting position before and during the delay. */
+  [data-entry]:not([data-visible]):not(:focus-within) {
+    opacity: 0;
+    translate: 0 var(--rise);
+    scale: var(--zoom, 1);
+  }
+  [data-entry][data-visible] {
+    animation: reveal-content 680ms cubic-bezier(0.2, 0.75, 0.22, 1)
+      var(--delay) backwards;
+  }
+  /* Keyboard navigation should never wait for the stagger. */
+  [data-entry]:focus-within {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  h1[data-entry],
+  h2[data-entry],
+  .expertise-title[data-entry] {
+    --distance: 38px;
+    --zoom: 0.975;
+    transform-origin: left center;
+  }
+  h1[data-entry],
+  .mail[data-entry],
+  .tabs[data-entry],
+  .project h3[data-entry] {
+    --delay: 85ms;
+  }
+  .social[data-entry],
+  .controls[data-entry] {
+    --delay: 160ms;
+  }
+  #profil p:nth-child(2),
+  .project p[data-entry] {
+    --delay: 110ms;
+  }
+  .location[data-entry] {
+    --delay: 170ms;
+  }
+
+  .filters button[data-entry],
+  .tags span[data-entry],
+  .logos li[data-entry] {
+    --delay: calc(35ms * var(--order));
+    --distance: 14px;
+  }
+  .logos li[data-entry] {
+    --zoom: 0.86;
+  }
+
+  .mock[data-entry] {
+    --zoom: 0.91;
+    --distance: 36px;
+  }
+  .mock[data-visible] .map-route {
+    stroke-dasharray: 1;
+    animation: draw-route 1.15s ease-out 180ms backwards;
+  }
+  @keyframes draw-route {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  .mock[data-visible] .forecast-lines {
+    animation: draw-forecast 1.35s ease-in-out 180ms backwards;
+  }
+  @keyframes draw-forecast {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .clock .mock[data-visible] rect {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: grow-bar 520ms cubic-bezier(0.22, 1, 0.36, 1)
+      calc(150ms + var(--order) * 45ms) backwards;
+  }
+  .timeline article[data-entry] {
+    --delay: calc(50ms * var(--order));
+    --distance: 22px;
+  }
+
+  @keyframes grow-bar {
+    from {
+      scale: 1 0;
+    }
+  }
+  @keyframes reveal-content {
+    from {
+      opacity: 0;
+      translate: 0 var(--rise);
+      scale: var(--zoom, 1);
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="28" viewBox="0 0 26 28">
+  <defs>
+    <linearGradient id="tint" x2="0.5" y2="1">
+      <stop stop-color="#f6efff"/>
+      <stop offset="1" stop-color="#9462ff"/>
+    </linearGradient>
+  </defs>
+  <path id="arrow" d="M3 3 22 15 13 16 8 24Z" fill="url(#tint)" stroke="#211347" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M3 3 22 15 13 16 8 24Z" fill="url(#tint)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,73 @@
+/* Painted after the fixed section backgrounds, under the page content. */
+.fireflies {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fireflies i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fffce6;
+  box-shadow:
+    0 0 3px #fff3ac,
+    0 0 10px 3px #ffe654b3,
+    0 0 20px 6px #ffcf3045;
+  opacity: 0.24;
+  translate: var(--x) var(--y);
+}
+@media (max-width: 760px) {
+  .fireflies i:nth-child(n + 7) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Independent axes give every light its own curved path. */
+  .fireflies i {
+    animation:
+      drift-across var(--across) ease-in-out var(--phase) infinite alternate,
+      drift-vertical var(--vertical) ease-in-out var(--phase) infinite alternate,
+      light-up var(--pulse) ease-in-out var(--phase) infinite;
+  }
+  .fireflies i:nth-child(even) {
+    animation-direction: alternate-reverse, alternate, normal;
+  }
+}
+@keyframes drift-across {
+  from {
+    transform: translateX(-3vw);
+  }
+  to {
+    transform: translateX(103vw);
+  }
+}
+@keyframes drift-vertical {
+  from {
+    translate: 0 -3vh;
+  }
+  to {
+    translate: 0 103vh;
+  }
+}
+@keyframes light-up {
+  0%,
+  37%,
+  74%,
+  100% {
+    opacity: 0.065;
+  }
+  13% {
+    opacity: 0.28;
+  }
+  53% {
+    opacity: 1;
+  }
+  61% {
+    opacity: 0.74;
+  }
+}
