@@ -28,7 +28,12 @@ export default function ScrollBackground() {
           style.setProperty("--fade", blend);
         } else {
           // Keep the outgoing and incoming text on contrasting backgrounds.
-          const radius = Math.min(164, height * 0.24);
+          // The last section cannot scroll past the top on a full-height screen.
+          const radius = Math.min(
+            164,
+            height * 0.24,
+            index === sections.length - 1 ? Math.max(0, tops[index]) : Infinity,
+          );
           style.setProperty("--start", tops[index] - radius + "px");
           style.setProperty("--end", tops[index] + radius + "px");
           style.setProperty("--low", blend * 0.18);

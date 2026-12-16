@@ -87,15 +87,24 @@ function Waves() {
   useEffect(() => {
     let dispose,
       alive = true;
-    import("./scene")
-      .then(({ mount }) => {
-        if (alive) {
-          dispose = mount(canvas.current);
-          set(true);
-        }
-      })
-      .catch(() => set(false));
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        import("./scene")
+          .then(({ mount }) => {
+            if (alive) {
+              dispose = mount(canvas.current);
+              set(true);
+            }
+          })
+          .catch(() => set(false));
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(canvas.current);
     return () => {
+      observer.disconnect();
       alive = false;
       dispose?.();
     };
@@ -424,40 +433,43 @@ function Path() {
 }
 function Contact() {
   return (
-    <footer id="contact">
+    <footer id="contact" aria-label="Contact">
+      <Waves />
       <div className="wrap">
-        <h2 ref={reveal}>Contact</h2>
-        <p ref={reveal}>
-          Échangeons autour d’un projet, d’un stage ou d’une alternance.
-        </p>
-        <div className="contact-details" ref={reveal}>
-          <h3>
-            <Mail aria-hidden="true" />
-            Coordonnées
-          </h3>
-          <a href={"mailto:" + email}>
-            <Mail aria-hidden="true" />
-            {email}
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-          <a href={github} target="_blank" rel="noreferrer">
-            <GithubIcon />
-            GitHub · @Ayb-maarad
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-          <div>
-            <MapPin aria-hidden="true" />
-            Roubaix, France
+        <div className="prompt" ref={reveal} aria-hidden="true">
+          $ ./contact
+          <span />
+        </div>
+        <h2 ref={reveal}>
+          Échangeons autour d’un <em>projet</em>, d’un <em>stage</em> ou d’une{" "}
+          <em>alternance</em>.
+        </h2>
+        <div className="contact-details">
+          <div className="contact-links" ref={reveal}>
+            <a href={"mailto:" + email}>
+              <Mail aria-hidden="true" />
+              {email}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a href={github} target="_blank" rel="noreferrer">
+              <GithubIcon />
+              GitHub · @Ayb-maarad
+              <ArrowUpRight aria-hidden="true" />
+            </a>
           </div>
-          <div>
-            <CreditCard aria-hidden="true" />
-            Permis B
+          <div className="contact-meta" ref={reveal}>
+            <span className="location">
+              <MapPin aria-hidden="true" /> Roubaix, France
+            </span>
+            <span className="location">
+              <CreditCard aria-hidden="true" /> Permis B
+            </span>
           </div>
         </div>
-        <a href="#accueil" className="top">
-          Retour en haut <ArrowUp />
-        </a>
       </div>
+      <a href="#accueil" className="scroll" aria-label="Retour en haut">
+        <ArrowUp aria-hidden="true" />
+      </a>
     </footer>
   );
 }

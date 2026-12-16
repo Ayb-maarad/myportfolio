@@ -574,67 +574,61 @@ article p {
     500 13px "IBM Plex Mono",
     monospace;
 }
-footer::before {
-  background: #0e1321;
+footer {
+  position: relative;
+  padding-bottom: max(112px, 13svh);
 }
-footer h2,
-.contact-details h3 {
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
-  font-weight: 700;
+footer::before {
+  background:
+    radial-gradient(ellipse at 90% 65%, #393082, transparent 56%),
+    radial-gradient(ellipse at 60% 100%, #153b76, transparent 62%), #0b1331;
+}
+footer .art {
+  top: auto;
+  height: 78%;
+  mask-image: linear-gradient(90deg, transparent 42%, black 85%);
 }
 footer h2 {
-  font-size: clamp(38px, 4vw, 58px);
-  margin-bottom: 10px;
+  max-width: 16em;
+  text-wrap: balance;
+  font-size: clamp(36px, 4.1vw, 66px);
+  font-weight: 700;
+  letter-spacing: -0.044em;
+  line-height: 1.17;
+  margin-bottom: 36px;
 }
-footer p {
-  margin-bottom: 28px;
-  color: #aec0da;
-}
-.contact-details {
-  border: 1px solid #2a405d;
-  background: #101827;
-  color: #c2d2ec;
-  font-size: clamp(14px, 1.2vw, 17px);
-}
-.contact-details > * {
+.contact-links,
+.contact-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
-  gap: clamp(8px, 1vw, 14px);
-  padding: 15px clamp(10px, 1.6vw, 22px);
-  overflow-wrap: anywhere;
+  gap: 8px clamp(24px, 3vw, 48px);
 }
-.contact-details > * + * {
-  border-top: 1px solid #23354e;
+.contact-links a {
+  min-height: 44px;
+  font-size: clamp(17px, 1.5vw, 23px);
+  font-weight: 550;
+  letter-spacing: -0.025em;
 }
-.contact-details h3 {
-  margin: 0;
-  background: #141f30;
-  font-size: 18px;
-  color: #dde8ff;
-}
-.contact-details :is(svg, .logo) {
+.contact-links :is(svg, .logo) {
   flex: none;
-  width: 1.15em;
-  height: 1.15em;
-  color: #91a9ce;
+  color: var(--accent);
+  width: 1.08em;
+  height: 1.08em;
 }
-.contact-details h3 svg {
-  color: #81afff;
+.contact-links svg:last-child {
+  width: 0.9em;
+  transition: transform 0.25s;
 }
-.contact-details a svg:last-child {
-  margin-left: auto;
-  width: 1em;
+.contact-links a:is(:hover, :focus-visible) svg:last-child {
+  transform: translate(3px, -3px);
 }
-.contact-details a:is(:hover, :focus-visible) {
-  color: white;
-  background: #1b2b45;
+.contact-meta {
+  margin-top: 20px;
+  column-gap: 26px;
 }
-.top {
-  margin-top: 32px;
-  color: #b9c9e6;
-  font-size: 14px;
+.contact-meta .location {
+  margin: 0;
 }
 @media (max-width: 950px) {
   header {
@@ -731,6 +725,29 @@ footer p {
   h2 {
     margin-bottom: 36px;
     font-size: 42px;
+  }
+  footer {
+    padding-bottom: max(138px, 20svh);
+  }
+  footer .art {
+    height: 62%;
+    mask-image: linear-gradient(transparent 46%, black 85%);
+  }
+  footer h2 {
+    font-size: clamp(30px, 7.9vw, 42px);
+    margin-bottom: 24px;
+  }
+  .contact-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .contact-links a {
+    font-size: clamp(16px, 4.7vw, 20px);
+  }
+  .contact-meta {
+    font-size: 14px;
+    column-gap: 18px;
   }
   .mock {
     width: 90%;

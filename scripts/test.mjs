@@ -262,6 +262,11 @@ try {
   await page.locator(".menu").click();
   await page.locator(".contact").click();
   assert(page.url().endsWith("#contact"));
+  await page.waitForSelector('#contact canvas[style*="opacity: 1"]');
+  assert.equal(
+    await page.locator("#contact h2").innerText(),
+    "Échangeons autour d’un projet, d’un stage ou d’une alternance.",
+  );
   const details = page.locator("#contact .contact-details");
   assert.equal(await page.locator('a[href^="mailto:"]').count(), 1);
   assert.equal(await page.locator("#contact button").count(), 0);
@@ -271,6 +276,8 @@ try {
   );
   assert.match(await details.innerText(), /Roubaix, France/);
   assert.match(await details.innerText(), /Permis B/);
+  await page.getByRole("link", { name: "Retour en haut" }).click();
+  assert(page.url().endsWith("#accueil"));
   await page.addInitScript(
     () => (HTMLCanvasElement.prototype.getContext = () => null),
   );

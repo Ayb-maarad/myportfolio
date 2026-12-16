@@ -33,12 +33,12 @@
     transform-origin: left center;
   }
   h1[data-entry],
-  footer p[data-entry],
+  footer h2[data-entry],
   .tabs[data-entry],
   .project h3[data-entry] {
     --delay: 85ms;
   }
-  .contact-details[data-entry],
+  .contact-links[data-entry],
   .social[data-entry],
   .controls[data-entry] {
     --delay: 160ms;
@@ -49,6 +49,10 @@
   }
   .location[data-entry] {
     --delay: 170ms;
+  }
+
+  .contact-meta[data-entry] {
+    --delay: 230ms;
   }
 
   .filters button[data-entry],
