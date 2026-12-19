@@ -252,18 +252,48 @@ function ForecastChart() {
     </g>
   );
 }
+function ProjectDetails({ project, active }) {
+  const { title, desc, badge, techniques, tech } = project;
+  const animate = active ? reveal : null;
+  return (
+    <div className="project-details" aria-hidden={!active} inert={!active}>
+      <div className="project-heading" ref={animate}>
+        <h3>{title}</h3>
+        {badge && <small className="project-badge">{badge}</small>}
+      </div>
+      <p ref={animate}>{desc}</p>
+      <dl ref={animate} className="project-skills">
+        <dt>Techniques étudiées</dt>
+        <dd>{techniques}</dd>
+      </dl>
+      <div className="tags">
+        {tech.split(" · ").map((t, i) => (
+          <span ref={animate} style={{ "--order": i }} key={t}>
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 function Projects() {
   const [index, set] = useState(0);
-  const { title, desc, tech, theme, badge, techniques } = projects[index];
+  const { theme } = projects[index];
   return (
     <section id="projets" className={"project " + theme}>
       <div className="wrap">
         <h2 ref={reveal}>Projets</h2>
-        <div className="split" key={index} aria-live="polite">
-          <div ref={reveal} className="mock" aria-hidden="true">
+        <div className="split">
+          <div key={theme} ref={reveal} className="mock" aria-hidden="true">
             <div className="screen">
               <div className="bar">● ● ●</div>
-              <small>{title}</small>
+              <small className="project-stack">
+                {projects.map(({ title }, i) => (
+                  <span key={title} aria-hidden={i !== index}>
+                    {title}
+                  </span>
+                ))}
+              </small>
               <svg
                 viewBox="0 0 360 150"
                 fill="none"
@@ -341,25 +371,14 @@ function Projects() {
               </svg>
             </div>
           </div>
-          <div>
-            {badge && (
-              <small className="project-badge" ref={reveal}>
-                {badge}
-              </small>
-            )}
-            <h3 ref={reveal}>{title}</h3>
-            <p ref={reveal}>{desc}</p>
-            <dl ref={reveal} className="project-skills">
-              <dt>Techniques étudiées</dt>
-              <dd>{techniques}</dd>
-            </dl>
-            <div className="tags">
-              {tech.split(" · ").map((t, i) => (
-                <span ref={reveal} style={{ "--order": i }} key={t}>
-                  {t}
-                </span>
-              ))}
-            </div>
+          <div className="project-stack" aria-live="polite" aria-atomic="true">
+            {projects.map((project, i) => (
+              <ProjectDetails
+                key={project.title}
+                project={project}
+                active={i === index}
+              />
+            ))}
           </div>
         </div>
         <div ref={reveal} className="controls">

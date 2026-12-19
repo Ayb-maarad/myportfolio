@@ -69,19 +69,57 @@ try {
     await fireflies.evaluate((el) => getComputedStyle(el).pointerEvents),
     "none",
   );
-  assert.equal(await page.locator(".project h3").innerText(), "SafeRoute");
+  const current = page.locator('.project-details[aria-hidden="false"]');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [1440, 1024, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const dimensions = () =>
+      page.locator("#projets").evaluate((section) => {
+        const box = section.getBoundingClientRect();
+        return [
+          box.height,
+          ...[
+            ".split",
+            ".screen",
+            ".project-details:not([inert])",
+            ".controls button:last-child",
+          ].map((selector) => {
+            const rect = section
+              .querySelector(selector)
+              .getBoundingClientRect();
+            return [rect.width, rect.height, rect.x, rect.y - box.y].map(
+              Math.round,
+            );
+          }),
+        ];
+      });
+    const initial = await dimensions();
+    const seen = new Set();
+    for (let i = 0; i < 6; i++) {
+      seen.add(await current.locator("h3").innerText());
+      await page.getByRole("button", { name: "Projet suivant" }).click();
+      assert.deepEqual(
+        await dimensions(),
+        initial,
+        "Project size changed at " + width,
+      );
+    }
+    assert.equal(seen.size, 6);
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
+  assert.equal(await current.locator("h3").innerText(), "SafeRoute");
   assert.match(
-    await page.locator(".project p").innerText(),
+    await current.locator("p").innerText(),
     /J’ai participé.*équipe/,
   );
   await page.getByRole("button", { name: "Projet suivant" }).click();
-  assert.equal(await page.locator(".project h3").innerText(), "Flu Predictor");
+  assert.equal(await current.locator("h3").innerText(), "Flu Predictor");
   assert.equal(await page.locator(".project-badge").innerText(), "Hackathon");
-  const badges = await page.locator("#projets .tags span").allTextContents();
+  const badges = await current.locator(".tags span").allTextContents();
   assert(badges.includes("scikit-learn"));
   assert(!badges.includes("Machine Learning"));
   assert.match(
-    await page.locator(".project p").innerText(),
+    await current.locator("p").innerText(),
     /notre équipe.*J’ai contribué aux scripts Python/,
   );
   assert.match(await page.locator(".controls").innerText(), /02 \/ 06/);
@@ -200,6 +238,19 @@ try {
   ].entries()) {
     await filters.nth(i).click();
     await panel.getByText(skill, { exact: true }).waitFor();
+    if (skill === "Authentification JWT") {
+      assert.deepEqual(await panel.locator("li").allTextContents(), [
+        "Sécurité applicative (OWASP)",
+        "Pentesting",
+        "Protocoles réseau",
+        "Authentification JWT",
+        "Cryptographie",
+      ]);
+      assert.match(
+        await panel.locator("p").innerText(),
+        /Notions.*pentesting.*cryptographie/,
+      );
+    }
     assert.equal(
       await panel.locator("h3").textContent(),
       await filters.nth(i).textContent(),
@@ -236,11 +287,11 @@ try {
     .waitFor();
   await page.getByRole("button", { name: "Projet suivant" }).click();
   assert.equal(
-    await page.locator(".project h3").innerText(),
+    await current.locator("h3").innerText(),
     "Infrastructure hybride sécurisée",
   );
   assert.match(
-    await page.locator(".project p").innerText(),
+    await current.locator("p").innerText(),
     /deux centres de données.*J’ai automatisé.*DNS et DHCP/,
   );
   assert.equal(await page.locator('a[download], a[href*=".pdf" i]').count(), 0);
@@ -289,8 +340,8 @@ try {
   await page.goto(base);
   await page.reload();
   await page.locator(".controls button").first().click();
-  await page.locator(".project h3").getByText("VIROLOGY").waitFor();
-  const projectSkills = page.locator("#projets .project-skills");
+  await current.locator("h3").getByText("VIROLOGY").waitFor();
+  const projectSkills = current.locator(".project-skills");
   assert.equal(await page.locator("#expertise .project-skills").count(), 0);
   for (const technique of [
     "Get-WinEvent",

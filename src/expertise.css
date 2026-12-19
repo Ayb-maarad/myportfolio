@@ -173,3 +173,21 @@
     max-width: 100%;
   }
 }
+
+/* Center the last row of five skills. */
+@media (min-width: 426px) {
+  .logos:has(> :last-child:nth-child(5)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .logos:has(> :last-child:nth-child(5)) li {
+    grid-column: span 2;
+  }
+  .logos:has(> :last-child:nth-child(5)) li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (max-width: 425px) {
+  .logos > :last-child:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}

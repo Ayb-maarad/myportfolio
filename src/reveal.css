@@ -34,7 +34,7 @@
   }
   h1[data-entry],
   .tabs[data-entry],
-  .project h3[data-entry] {
+  .project-heading[data-entry] {
     --delay: 85ms;
   }
   .contact-links[data-entry],

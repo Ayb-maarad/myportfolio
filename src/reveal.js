@@ -18,5 +18,10 @@ export function reveal(node) {
   if (!entries) return;
   node.dataset.entry = "bottom";
   entries.observe(node);
-  return () => entries.unobserve(node);
+  return () => {
+    entries.unobserve(node);
+    // Inactive project slides stay mounted for sizing.
+    delete node.dataset.entry;
+    delete node.dataset.visible;
+  };
 }
